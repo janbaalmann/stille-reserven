@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stille Reserven – Auflösung</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background: #162638;
+      color: #F6F3EC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.24em;
+      font-size: 13px;
+      color: #E7D4AA;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #F6F3EC;
+      color: #1E1E1C;
+      border-radius: 16px;
+      padding: 28px 24px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+    .top-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: #3A3F45;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #3A3F45;
+      font-weight: 600;
+    }
+    .num {
+      color: rgba(30, 30, 28, 0.45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.05em;
+    }
+    .question {
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(30, 30, 28, 0.72);
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(30, 30, 28, 0.12);
+      margin-bottom: 18px;
+    }
+    .label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #B8924A;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .answer {
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 500;
+      color: #1E1E1C;
+    }
+    .empty {
+      text-align: center;
+      padding: 20px 6px;
+    }
+    .empty h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: #162638;
+      margin-bottom: 12px;
+    }
+    .empty p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(30, 30, 28, 0.7);
+    }
+    .foot {
+      margin-top: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 12px;
+      color: rgba(200, 169, 106, 0.75);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">Stille Reserven</div>
+  <main class="card" id="app"></main>
+  <div class="foot">Due Diligence · Auflösung</div>
+
+  <script>
+    const CARDS = {
+  "76": {
+    "q": "Mit der '72er-Regel' schätzt man, wie schnell sich Kapital verdoppelt. Wie lange dauert es bei 9 % Rendite pro Jahr ungefähr, bis aus 1 Mio. € genau 2 Mio. € werden?",
+    "a": "Ca. 8 Jahre (72 ÷ 9 = 8; exakt sind es 8,04 Jahre)."
+  },
+  "77": {
+    "q": "Warum kann starkes Wachstum mit negativem Working Capital zunächst zu einem Geldsegen führen aber bei plötzlichem Umsatzrückgang gefährlich werden?",
+    "a": "Kunden zahlen sofort, Lieferanten erst Wochen später. Bei Wachstum fließt vorab Cash rein – bricht der Umsatz weg, müssen die alten Lieferantenrechnungen bezahlt werden, ohne dass genug neues Geld nachkommt."
+  },
+  "78": {
+    "q": "Ab wie vielen Mitarbeitenden (Vollzeitäquivalenten, ohne Azubis) gilt in Deutschland das Kündigungsschutzgesetz? – (A) ab 5, (B) ab mehr als 10 oder (C) ab 20?",
+    "a": "(B) ab mehr als 10 (genauer: ab 10,25 Vollzeitäquivalenten nach § 23 KSchG)."
+  },
+  "79": {
+    "q": "Ab wie vielen ständig wahlberechtigten Arbeitnehmern darf in Deutschland ein Betriebsrat gegründet werden? – (A) ab 5, (B) ab 15 oder (C) ab 25?",
+    "a": "(A) bereits ab 5 (von denen mindestens 3 wählbar sein müssen, § 1 BetrVG)."
+  },
+  "80": {
+    "q": "Ein Mitarbeiter ist das gesamte Jahr durchgehend krankgeschrieben. Wann verfällt sein gesetzlicher Mindesturlaub spätestens? – (A) am 31.12. desselben Jahres, (B) am 31.03. des Folgejahres oder (C) 15 Monate nach Ablauf des Urlaubsjahres?",
+    "a": "(C) 15 Monate nach Ablauf des Urlaubsjahres (also am 31. März des übernächsten Jahres)."
+  },
+  "81": {
+    "q": "Eine GmbH wird zahlungsunfähig. Wie viele Wochen hat der Geschäftsführer maximal Zeit für den Insolvenzantrag, bevor persönliche Haftung und Strafbarkeit drohen? – (A) 3 Wochen, (B) 6 Wochen oder (C) 12 Wochen?",
+    "a": "(A) maximal 3 Wochen (und ohne schuldhaftes Zögern! Nur bei reiner Überschuldung gilt seit 2021 die 6-Wochen-Frist)."
+  },
+  "82": {
+    "q": "Warum bevorzugen Käufer im Mittelstand steuerlich oft einen Asset Deal, während Verkäufer (v. a. Privatpersonen) meist auf einen Share Deal pochen?",
+    "a": "Beim Asset Deal kann der Käufer stille Reserven und Goodwill auf den Kaufpreis hochschreiben (Step-Up) und steuerwirksam abschreiben. Beim Share Deal ist der Verkauf für den Verkäufer steuerlich meist deutlich günstiger (Teileinkünfteverfahren bzw. Holding) und die Historie/Haftung bleibt in der GmbH."
+  },
+  "83": {
+    "q": "Große Familienunternehmen (wie auch die Otto Group) nutzen gern Schuldscheindarlehen statt klassischer Anleihen. Was ist der entscheidende juristische Unterschied – und welche zwei praktischen Vorteile entstehen dadurch?",
+    "a": "Ein Schuldschein ist rechtlich ein Darlehen (§ 488 BGB) und kein Wertpapier. Vorteile: Keine aufwendige Börsen-/Prospektpflicht, kein externes Rating nötig, hohe Diskretion – und Investoren müssen ihn oft nicht zum Tageskurs (Mark-to-Market) bewerten."
+  },
+  "84": {
+    "q": "Ein Unternehmen wächst jedes Jahr zweistellig und schreibt ordentliche Gewinne – trotzdem vernichtet dieses Wachstum nachweislich Unternehmenswert. Welche kurze Kennzahlen-Ungleichung erklärt das?",
+    "a": "ROIC < WACC (Return on Invested Capital liegt unter den gewichteten Kapitalkosten). Wer Kapital für 8 % beschafft, aber operativ nur 6 % Rendite erzielt, vernichtet mit jedem zusätzlichen Euro Wachstum Wert."
+  },
+  "85": {
+    "q": "Bei einem Asset Deal gehen die Arbeitsverträge nach § 613a BGB automatisch über. Wie lange darf der neue Inhaber Regelungen aus einem Tarifvertrag oder einer Betriebsvereinbarung grundsätzlich nicht zum Nachteil der Mitarbeiter ändern – und wie lange dürfen Mitarbeiter dem Übergang widersprechen?",
+    "a": "1 Jahr Veränderungssperre (§ 613a Abs. 1 BGB). Die Widerspruchsfrist der Mitarbeiter beträgt 1 Monat nach ordnungsgemäßer schriftlicher Unterrichtung."
+  },
+  "86": {
+    "q": "Wie lange darf man einen Mitarbeiter in Deutschland ohne Sachgrund befristen, wie oft innerhalb dieser Zeit verlängern – und was passiert, wenn er vor 5 Jahren schon einmal als Werkstudent im selben Unternehmen war?",
+    "a": "Maximal 2 Jahre, höchstens 3 Verlängerungen (§ 14 Abs. 2 TzBfG). Falle: Durch die Vorbeschäftigung beim selben Arbeitgeber ist die sachgrundlose Befristung unwirksam – es entsteht sofort ein unbefristeter Vertrag!"
+  },
+  "87": {
+    "q": "Ein Geschäftsführer erfährt eindeutig von einem schweren Vertrauensbruch eines Mitarbeiters (z. B. Spesenbetrug). Wie lange hat das Unternehmen ab Kenntnis exakt Zeit, um die außerordentliche Kündigung auszusprechen?",
+    "a": "Exakt 2 Wochen (§ 626 Abs. 2 BGB – Ausschlussfrist). Wird sie auch nur um einen Tag verpasst, ist die fristlose Kündigung unwirksam."
+  },
+  "88": {
+    "q": "Warum halten viele Unternehmer ihre operativen GmbHs über eine Holding-GmbH? Wie hoch ist ungefähr die effektive Steuerbelastung, wenn die Holding eine Tochter-GmbH mit Gewinn verkauft?",
+    "a": "Nach § 8b KStG sind Veräußerungsgewinne zu 95 % steuerfrei (5 % gelten als nicht abziehbare Betriebsausgaben) → effektiv nur ca. 1,5 % Steuer (solange das Geld in der Holding bleibt)."
+  },
+  "89": {
+    "q": "Bei der Übertragung von Betriebsvermögen gibt es die Regelverschonung (85 %) und die Optionsverschonung (100 %). Wie viele Jahre muss der Nachfolger den Betrieb jeweils fortführen (Behaltensfrist), um den Steuervorteil nicht rückwirkend zu verlieren?",
+    "a": "5 Jahre bei der Regelverschonung (85 %) und 7 Jahre bei der Optionsverschonung (100 %) – zuzüglich strenger Lohnsummen- und Verwaltungsvermögensregeln."
+  },
+  "90": {
+    "q": "Ein Betrieb besitzt wertvolle Immobilien. Bis zu welchem maximalen Anteil (in Prozent) kann ein Investor Anteile an der GmbH kaufen, ohne Grunderwerbsteuer auszulösen – und wie lange ist die Haltefrist für den Rest?",
+    "a": "Seit der Reform 2021 unter 90 % (max. 89,9 %, früher 94,9 %) und 10 Jahre Haltefrist (früher 5 Jahre)."
+  },
+  "91": {
+    "q": "Was ist im Gesellschaftervertrag der Unterschied zwischen einer Drag-Along- und einer Tag-Along-Klausel?",
+    "a": "Drag-Along (Mitverkaufspflicht): Die Mehrheit darf die Minderheit beim Exit zum Mitverkauf zwingen. Tag-Along (Mitverkaufsrecht): Die Minderheit darf zu gleichen Konditionen mit aussteigen."
+  },
+  "92": {
+    "q": "Ein freiwilliger Beirat einer GmbH erhält per Satzung echte Weisungs- und Kontrollrechte gegenüber der Geschäftsführung. Welche juristische Konsequenz übersehen viele Beiräte?",
+    "a": "Wer faktisch Aufgaben eines Aufsichtsrats übernimmt, unterliegt in der Regel einer vergleichbaren persönlichen Haftung (§ 52 GmbHG analog – unbedingt D&O-Schutz prüfen!)."
+  },
+  "93": {
+    "q": "Ein Gesellschafter steht gar nicht im Handelsregister, trifft aber im Hintergrund faktisch alle wichtigen Entscheidungen der GmbH. Welches Risiko trägt er in der Krise?",
+    "a": "Er gilt juristisch als 'faktischer Geschäftsführer' – und haftet in der Insolvenz persönlich und strafrechtlich (z. B. wegen Insolvenzverschleppung) genauso wie ein eingetragener Geschäftsführer."
+  },
+  "94": {
+    "q": "Ein Gründer zahlt 25.000 € Stammkapital bar auf das GmbH-Konto ein – und zwei Tage später kauft die GmbH genau für diese 25.000 € seinen privaten Firmenwagen ab. Wie nennt das Gesellschaftsrecht das und was ist die Folge?",
+    "a": "'Verdeckte Sacheinlage' (§ 19 Abs. 4 GmbHG). Die Bareinlagepflicht gilt rechtlich als nicht erfüllt – bei fehlender Werthaltigkeit muss der Gesellschafter die Differenz nachzahlen."
+  },
+  "95": {
+    "q": "Ein Mythos lautet, GmbH-Gesellschafter haften niemals über ihre Einlage hinaus. In welchem Fall kann die GmbH Gesellschafter trotzdem zu weiteren Zahlungen verpflichten – und wie heißt das Instrument?",
+    "a": "Nachschusspflicht (§§ 26–28 GmbHG) – gilt nur, wenn sie ausdrücklich im Gesellschaftsvertrag vereinbart wurde (beschränkt oder unbeschränkt)."
+  },
+  "96": {
+    "q": "Ein Produkt hat 20 % Deckungsbeitragsmarge. Der Vertrieb gibt 10 % Rabatt auf den Verkaufspreis. Um wie viel Prozent muss der Absatz steigen, um exakt denselben Deckungsbeitrag (in €) zu verdienen?",
+    "a": "Um +100 % (doppelte Menge! Die Marge halbiert sich von 20 auf 10 Prozentpunkte)."
+  },
+  "97": {
+    "q": "Bei Abo- und B2B-Modellen schauen Investoren auf das Verhältnis Customer Lifetime Value (LTV) zu Customer Acquisition Cost (CAC). Welche Faustregel gilt als gesundes Minimum? (A) > 1:1, (B) > 3:1 oder (C) > 10:1?",
+    "a": "(B) mindestens 3:1 (unter 1:1 verliert man mit jedem Kunden Geld; deutlich über 10:1 deutet oft auf zu wenig Wachstumsinvestitionen hin)."
+  },
+  "98": {
+    "q": "Wofür steht im M&A-Kaufvertrag zwischen Signing und Closing die MAC-Klausel?",
+    "a": "Material Adverse Change – erlaubt dem Käufer den Rücktritt, falls sich die Lage des Zielunternehmens zwischen Unterschrift und Vollzug drastisch verschlechtert."
+  },
+  "99": {
+    "q": "Was deckt eine W&I-Versicherung (Warranty & Indemnity) bei Übernahmen ab – und warum ist sie bei Verkäufern so beliebt?",
+    "a": "Sie versichert Schäden aus Garantieverletzungen im Kaufvertrag, sodass der Verkäufer einen Clean Exit ohne hohe persönliche Nachhaftung bekommt."
+  },
+  "100": {
+    "q": "Bei Mittelstandsnachfolgen bleibt ein Teil des Kaufpreises oft als Vendor Loan stehen. Warum lieben Banken und Käufer dieses Instrument so sehr?",
+    "a": "Ein nachrangiges Verkäuferdarlehen zählt für Banken oft als wirtschaftliches Eigenkapital (erhöht die Finanzierbarkeit) – und es zeigt, dass der Verkäufer selbst noch an die Zukunft seines Betriebs glaubt ('Skin in the Game')."
+  }
+};
+
+    function render() {
+      const raw = (window.location.hash || "").replace(/^#/, "").trim();
+      const app = document.getElementById("app");
+      const entry = CARDS[raw];
+
+      if (!entry) {
+        app.innerHTML = `
+          <div class="top-bar"></div>
+          <div class="empty">
+            <h1>DUE DILIGENCE</h1>
+            <p>Scanne den QR-Code auf einer Due-Diligence-Karte, um die passende Auflösung anzuzeigen.</p>
+          </div>
+        `;
+        return;
+      }
+
+      app.innerHTML = `
+        <div class="top-bar"></div>
+        <div class="meta">
+          <span>Due Diligence</span>
+          <span class="num">Karte #${raw}</span>
+        </div>
+        <div class="question"></div>
+        <div class="label">Auflösung</div>
+        <div class="answer"></div>
+      `;
+      app.querySelector(".question").textContent = entry.q;
+      app.querySelector(".answer").textContent = entry.a;
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
